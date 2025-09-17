@@ -46,9 +46,12 @@ Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a>
 resource="http://www.w3.org/ns/prov#"><span property="rdfs:label">W3C
 PROVenance Interchange Ontology (PROV-O)</span></a>
 
-This document describes functions which transform HTTP
-<span class="dfn">representations</span>, i.e., the actual literal
-payloads of HTTP messages.
+This document defines a vocabulary for representing the description and
+application of <span class="dfn">pure functions</span> that transform
+byte segments. It is intended primarily for functions over HTTP
+<span class="dfn">representations</span>—i.e., the actual literal
+payloads of HTTP messages—but can be used to represent other such
+functions.
 
 Many, if not most Web content manipulation tasks are concerned
 exclusively with *representations*: the literal *contents* of HTTP
@@ -63,7 +66,7 @@ The purpose of this vocabulary is to provide a mechanism for identifying
 segments (like HTTP response bodies) and perhaps take additional scalar
 parameters (and specify both *named* and *sequential* calling
 conventions), and relate a function definition to a concrete
-implementation. The vocabulary also provides a mechanism for
+implementation. The vocabulary also provides terms to represent
 [<span class="dfn">memoizing</span>](https://en.wikipedia.org/wiki/Memoization)
 the application of a function to a particular data object, i.e.,
 relating a particular input (plus any additional parameters) to a
@@ -112,11 +115,13 @@ Consider the following example:
 
 The preceding example defines a transformation function, along with its
 parameters, and relates it to a fictional implementation embedded in a
-JAR somewhere (the exact way a transform's implementation is resolved is
-out of scope for this vocabulary). At the bottom is an imaginary
-application of the transformation function, along with values for
-supplied parameters. The input and output are designated by digest URIs,
-which can be resolved to their corresponding representations.
+JAR somewhere (the exact way an implementation is resolved is out of
+scope for this vocabulary). At the bottom is an imaginary application of
+the transformation function, along with values for supplied parameters.
+The input and output are designated by
+<a href="https://datatracker.ietf.org/doc/html/rfc6920"
+rel="dct:references">digest URIs</a>, which can be resolved to their
+corresponding representations.
 
 This vocabulary extends the
 <a href="https://www.w3.org/TR/vocab-dcat-2/" about="#"
@@ -1278,6 +1283,10 @@ Range:
 <a href="https://www.w3.org/TR/rdf11-schema/#ch_resource"
 rel="rdfs:range" resource="rdfs:Resource"><code>rdfs:Resource</code></a>
 
+See also:  
+<a href="https://datatracker.ietf.org/doc/html/rfc6920"
+rel="rdfs:seeAlso">RFC 6920 — Naming Things with Hashes</a>
+
 <a href="https://vocab.methodandstructure.com/transformation#"
 rel="rdfs:isDefinedBy">Back to Top</a>
 
@@ -1298,6 +1307,10 @@ rel="rdfs:domain"><code>tfo:Invocation</code></a>
 Range:  
 <a href="https://www.w3.org/TR/rdf11-schema/#ch_resource"
 rel="rdfs:range" resource="rdfs:Resource"><code>rdfs:Resource</code></a>
+
+See also:  
+<a href="https://datatracker.ietf.org/doc/html/rfc6920"
+rel="rdfs:seeAlso">RFC 6920 — Naming Things with Hashes</a>
 
 <a href="https://vocab.methodandstructure.com/transformation#"
 rel="rdfs:isDefinedBy">Back to Top</a>
@@ -1452,13 +1465,11 @@ rel="rdf:first">`` ^([!#$%&'\*\+\-.^_`|~0-9-A-Za-z]+)(?:/[!#$%&'\*\+\-.^_`|~0-9-
 <span about="_:rl1" rel="rdf:rest" resource="rdf:nil"></span>
 
 See also:  
-<a href="https://tools.ietf.org/html/rfc7230#section-3.2.6"
-rel="rdfs:seeAlso">RFC 7230 — Hypertext Transfer Protocol (HTTP/1.1):
-Message Syntax and Routing § 3.2.6: Field Value Components</a>
+<a href="https://datatracker.ietf.org/doc/html/rfc9110#section-5.6.2"
+rel="rdfs:seeAlso">RFC 9110 — HTTP Semantics § 5.6.2: Tokens</a>
 
-<a href="https://tools.ietf.org/html/rfc7231#section-5.3.2"
-rel="rdfs:seeAlso">RFC 7231 — Hypertext Transfer Protocol (HTTP/1.1):
-Semantics and Content § 5.3.2: <code>Accept</code></a>
+<a href="https://datatracker.ietf.org/doc/html/rfc9110#field.accept"
+rel="rdfs:seeAlso">RFC 9110 — HTTP Semantics § 12.5.1: Accept</a>
 
 <a href="https://vocab.methodandstructure.com/transformation#"
 rel="rdfs:isDefinedBy">Back to Top</a>

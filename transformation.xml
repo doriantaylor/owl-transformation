@@ -59,9 +59,9 @@
         <dd><a about="#" rel="owl:imports" resource="http://www.w3.org/2001/XMLSchema#" href="https://www.w3.org/TR/xmlschema11-2/">W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a></dd>
         <dd><a about="#" rel="owl:imports" resource="http://www.w3.org/ns/prov#" href="https://www.w3.org/TR/prov-o/"><span property="rdfs:label">W3C PROVenance Interchange Ontology (PROV-O)</span></a></dd>
       </dl>
-      <p property="rdfs:comment dct:description">This document describes functions which transform HTTP <dfn>representations</dfn>, i.e., the actual literal payloads of HTTP messages.</p>
+      <p property="rdfs:comment dct:description">This document defines a vocabulary for representing the description and application of <dfn>pure functions</dfn> that transform byte segments. It is intended primarily for functions over <abbr>HTTP</abbr> <dfn>representations</dfn>&#x2014;i.e., the actual literal payloads of <abbr>HTTP</abbr> messages&#x2014;but can be used to represent other such functions.</p>
       <p>Many, if not most Web content manipulation tasks are concerned exclusively with <em>representations</em>: the literal <em>contents</em> of <abbr>HTTP</abbr> <em>messages</em>, rather than abstract or internal representations. Such manipulations may include excerpting and rearranging files, compressing and decompressing, cropping and resizing images, and converting between data formats. If we separate these operations from other <em>development</em> tasks, we can reuse them.</p>
-      <p>The purpose of this vocabulary is to provide a mechanism for identifying <dfn>pure functions</dfn> that transform opaque data segments (like <abbr>HTTP</abbr> response bodies) and perhaps take additional scalar parameters (and specify both <em>named</em> and <em>sequential</em> calling conventions), and relate a function definition to a concrete implementation. The vocabulary also provides a mechanism for <a href="https://en.wikipedia.org/wiki/Memoization"><dfn>memoizing</dfn></a> the application of a function to a particular data object, i.e., relating a particular input (plus any additional parameters) to a particular output.</p>
+      <p>The purpose of this vocabulary is to provide a mechanism for identifying <dfn>pure functions</dfn> that transform opaque data segments (like <abbr>HTTP</abbr> response bodies) and perhaps take additional scalar parameters (and specify both <em>named</em> and <em>sequential</em> calling conventions), and relate a function definition to a concrete implementation. The vocabulary also provides terms to represent <a href="https://en.wikipedia.org/wiki/Memoization"><dfn>memoizing</dfn></a> the application of a function to a particular data object, i.e., relating a particular input (plus any additional parameters) to a particular output.</p>
       <p>Consider the following example:</p>
       <pre>@prefix tfo:  &lt;https://vocab.methodandstructure.com/transformation#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
@@ -101,7 +101,7 @@ ex:end a tfo:Parameter ;
   ex:start 1234 ;
   ex:end 31337 ;
   tfo:output &lt;ni:///sha-256;QqNiOgLJk13nOs8Mn4prYtEIZZfwuiju2y4cT_YCOlI&gt; .</pre>
-      <p>The preceding example defines a transformation function, along with its parameters, and relates it to a fictional implementation embedded in a <abbr>JAR</abbr> somewhere (the exact way a transform's implementation is resolved is out of scope for this vocabulary). At the bottom is an imaginary application of the transformation function, along with values for supplied parameters. The input and output are designated by digest URIs, which can be resolved to their corresponding representations.</p>
+      <p>The preceding example defines a transformation function, along with its parameters, and relates it to a fictional implementation embedded in a <abbr>JAR</abbr> somewhere (the exact way an implementation is resolved is out of scope for this vocabulary). At the bottom is an imaginary application of the transformation function, along with values for supplied parameters. The input and output are designated by <a rel="dct:references" href="https://datatracker.ietf.org/doc/html/rfc6920">digest <abbr>URIs</abbr></a>, which can be resolved to their corresponding representations.</p>
       <p>This vocabulary extends the <a about="#" rel="owl:imports" resource="dcat:" href="https://www.w3.org/TR/vocab-dcat-2/">Data Catalog Vocabulary</a> by making <code>tfo:Function</code> a subclass of <a href="https://www.w3.org/TR/vocab-dcat-2/#Class:Data_Service"><code>dcat:DataService</code></a> and <a about="#" resource="prov:" href="https://www.w3.org/TR/prov-o/">the Provenance Ontology</a>, by way of refining the <a href="https://www.w3.org/TR/prov-o/#Activity"><code>prov:Activity</code></a> class and related properties. For instance, a record can use its inherited <abbr>PROV</abbr> properties to store metrics on the time it took to execute the function over the input.</p>
     </div>
     <section id="ch-classes">
@@ -717,6 +717,8 @@ ex:end a tfo:Parameter ;
             <dd><a rel="rdfs:domain" href="#Invocation"><code>tfo:Invocation</code></a></dd>
             <dt>Range:</dt>
             <dd><a rel="rdfs:range" href="https://www.w3.org/TR/rdf11-schema/#ch_resource" resource="rdfs:Resource"><code>rdfs:Resource</code></a></dd>
+            <dt>See also:</dt>
+            <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc6920">RFC 6920 &#x2014; Naming Things with Hashes</a></dd>
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
@@ -728,6 +730,8 @@ ex:end a tfo:Parameter ;
             <dd><a rel="rdfs:domain" href="#Invocation"><code>tfo:Invocation</code></a></dd>
             <dt>Range:</dt>
             <dd><a rel="rdfs:range" href="https://www.w3.org/TR/rdf11-schema/#ch_resource" resource="rdfs:Resource"><code>rdfs:Resource</code></a></dd>
+            <dt>See also:</dt>
+            <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc6920">RFC 6920 &#x2014; Naming Things with Hashes</a></dd>
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
@@ -805,8 +809,8 @@ ex:end a tfo:Parameter ;
           <dt>Restriction of:</dt>
           <dd style="text-align: start"><a rel="owl:onDatatype" resource="xsd:token" href="https://www.w3.org/TR/xmlschema11-2/#token"><code>xsd:token</code></a> <span rel="owl:withRestrictions" resource="_:rl1">matching</span> <span about="_:rl1" rel="rdf:first"><code about="_:rp1" property="xsd:pattern" datatype="xsd:string">^([!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)(?:/[!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)?)$</code></span> <span about="_:rl1" rel="rdf:rest" resource="rdf:nil"></span></dd>
           <dt>See also:</dt>
-          <dd><a rel="rdfs:seeAlso" href="https://tools.ietf.org/html/rfc7230#section-3.2.6">RFC 7230 &#x2014; Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing &#xa7; 3.2.6: Field Value Components</a></dd>
-          <dd><a rel="rdfs:seeAlso" href="https://tools.ietf.org/html/rfc7231#section-5.3.2">RFC 7231 &#x2014; Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content &#xa7; 5.3.2: <code>Accept</code></a></dd>
+          <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc9110#section-5.6.2">RFC 9110 &#x2014; HTTP Semantics &#xa7; 5.6.2: Tokens</a></dd>
+          <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc9110#field.accept">RFC 9110 &#x2014; HTTP Semantics &#xa7; 12.5.1: Accept</a></dd>
         </dl>
         <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
       </section>
