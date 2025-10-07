@@ -31,6 +31,8 @@ November 25, 2024
 
 December 3, 2024
 
+October 7, 2025
+
 Namespace URI  
 [`https://vocab.methodandstructure.com/transformation#`](https://vocab.methodandstructure.com/transformation#)
 
@@ -48,29 +50,30 @@ PROVenance Interchange Ontology (PROV-O)</span></a>
 
 This document defines a vocabulary for representing the description and
 application of <span class="dfn">pure functions</span> that transform
-byte segments. It is intended primarily for functions over HTTP
+byte segments. It is intended primarily for functions over
+<span class="abbr">HTTP</span>
 <span class="dfn">representations</span>—i.e., the actual literal
-payloads of HTTP messages—but can be used to represent other such
-functions.
+payloads of <span class="abbr">HTTP</span> messages—but can be used to
+represent other such functions.
 
 Many, if not most Web content manipulation tasks are concerned
-exclusively with *representations*: the literal *contents* of HTTP
-*messages*, rather than abstract or internal representations. Such
-manipulations may include excerpting and rearranging files, compressing
-and decompressing, cropping and resizing images, and converting between
-data formats. If we separate these operations from other *development*
-tasks, we can reuse them.
+exclusively with *representations*: the literal *contents* of
+<span class="abbr">HTTP</span> *messages*, rather than abstract or
+internal representations. Such manipulations may include excerpting and
+rearranging files, compressing and decompressing, cropping and resizing
+images, and converting between data formats. If we separate these
+operations from other *development* tasks, we can reuse them.
 
 The purpose of this vocabulary is to provide a mechanism for identifying
 <span class="dfn">pure functions</span> that transform opaque data
-segments (like HTTP response bodies) and perhaps take additional scalar
-parameters (and specify both *named* and *sequential* calling
-conventions), and relate a function definition to a concrete
-implementation. The vocabulary also provides terms to represent
+segments (like <span class="abbr">HTTP</span> response bodies) and
+perhaps take additional scalar parameters (and specify both *named* and
+*sequential* calling conventions), and relate a function definition to a
+concrete implementation. The vocabulary also provides terms to represent
 [<span class="dfn">memoizing</span>](https://en.wikipedia.org/wiki/Memoization)
-the application of a function to a particular data object, i.e.,
-relating a particular input (plus any additional parameters) to a
-particular output.
+the (potentially partial) application of a function to a particular data
+object, i.e., relating a particular input (plus any additional
+parameters) to a particular output.
 
 Consider the following example:
 
@@ -115,13 +118,13 @@ Consider the following example:
 
 The preceding example defines a transformation function, along with its
 parameters, and relates it to a fictional implementation embedded in a
-JAR somewhere (the exact way an implementation is resolved is out of
-scope for this vocabulary). At the bottom is an imaginary application of
-the transformation function, along with values for supplied parameters.
-The input and output are designated by
+<span class="abbr">JAR</span> somewhere (the exact way an implementation
+is resolved is out of scope for this vocabulary). At the bottom is an
+imaginary application of the transformation function, along with values
+for supplied parameters. The input and output are designated by
 <a href="https://datatracker.ietf.org/doc/html/rfc6920"
-rel="dct:references">digest URIs</a>, which can be resolved to their
-corresponding representations.
+rel="dct:references">digest <abbr>URIs</abbr></a>, which can be resolved
+to their corresponding representations.
 
 This vocabulary extends the
 <a href="https://www.w3.org/TR/vocab-dcat-2/" about="#"
@@ -132,9 +135,9 @@ and
 <a href="https://www.w3.org/TR/prov-o/" about="#" resource="prov:">the
 Provenance Ontology</a>, by way of refining the
 [`prov:Activity`](https://www.w3.org/TR/prov-o/#Activity) class and
-related properties. For instance, a record can use its inherited PROV
-properties to store metrics on the time it took to execute the function
-over the input.
+related properties. For instance, a record can use its inherited
+<span class="abbr">PROV</span> properties to store metrics on the time
+it took to execute the function over the input.
 
 </div>
 
@@ -471,7 +474,7 @@ about="[tfo:AddressableQueue]" typeof="owl:Class">
 #### `AddressableQueue`
 
 An *addressable* queue is a strict queue intended to hold transforms
-that have been invoked through the URL.
+that have been invoked through the <span class="abbr">URL</span>.
 
 Subclass of:  
 <a
@@ -1194,7 +1197,8 @@ typeof="owl:ObjectProperty">
 
 #### `condition`
 
-An HTTP status code for which the insertion is triggered.
+An <span class="abbr">HTTP</span> status code for which the insertion is
+triggered.
 
 Domain:  
 <a href="https://vocab.methodandstructure.com/transformation#Insertion"
@@ -1483,8 +1487,9 @@ typeof="rdfs:Datatype">
 
 A regular expression.
 
-We do not specify a flavour, but in practice we should assume PCRE or
-ECMA-262.
+We do not specify a flavour, but in practice we should assume
+<span class="abbr"
+title="Perl-compatible regular expression">PCRE</span> or ECMA-262.
 
 Restriction of:  
 <a href="https://www.w3.org/TR/xmlschema11-2/#string"
@@ -1567,6 +1572,6 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 - <a href="https://www.w3.org/TR/xmlschema11-2/" rel="dct:references">W3C
   XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a>
 - <a href="https://www.iana.org/assignments/media-types/media-types.xhtml"
-  rel="dct:references">Media Types (IANA)</a>
+  rel="dct:references">Media Types (<abbr>IANA</abbr>)</a>
 
 </div>

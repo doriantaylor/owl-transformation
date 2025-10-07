@@ -51,6 +51,7 @@
         <dd property="dct:modified" datatype="xsd:dateTime" content="2024-10-16T02:03:59Z">October 16, 2024</dd>
         <dd property="dct:modified" datatype="xsd:dateTime" content="2024-11-26T04:18:22Z">November 25, 2024</dd>
         <dd property="dct:modified" datatype="xsd:dateTime" content="2024-12-04T00:09:05Z">December 3, 2024</dd>
+        <dd property="dct:modified" datatype="xsd:dateTime" content="2025-10-07T12:32:17Z">October 7, 2025</dd>
         <dt>Namespace URI</dt>
         <dd><a href="#"><code>https://vocab.methodandstructure.com/transformation#</code></a></dd>
         <dt>Preferred Namespace Prefix</dt>
@@ -61,7 +62,7 @@
       </dl>
       <p property="rdfs:comment dct:description">This document defines a vocabulary for representing the description and application of <dfn>pure functions</dfn> that transform byte segments. It is intended primarily for functions over <abbr>HTTP</abbr> <dfn>representations</dfn>&#x2014;i.e., the actual literal payloads of <abbr>HTTP</abbr> messages&#x2014;but can be used to represent other such functions.</p>
       <p>Many, if not most Web content manipulation tasks are concerned exclusively with <em>representations</em>: the literal <em>contents</em> of <abbr>HTTP</abbr> <em>messages</em>, rather than abstract or internal representations. Such manipulations may include excerpting and rearranging files, compressing and decompressing, cropping and resizing images, and converting between data formats. If we separate these operations from other <em>development</em> tasks, we can reuse them.</p>
-      <p>The purpose of this vocabulary is to provide a mechanism for identifying <dfn>pure functions</dfn> that transform opaque data segments (like <abbr>HTTP</abbr> response bodies) and perhaps take additional scalar parameters (and specify both <em>named</em> and <em>sequential</em> calling conventions), and relate a function definition to a concrete implementation. The vocabulary also provides terms to represent <a href="https://en.wikipedia.org/wiki/Memoization"><dfn>memoizing</dfn></a> the application of a function to a particular data object, i.e., relating a particular input (plus any additional parameters) to a particular output.</p>
+      <p>The purpose of this vocabulary is to provide a mechanism for identifying <dfn>pure functions</dfn> that transform opaque data segments (like <abbr>HTTP</abbr> response bodies) and perhaps take additional scalar parameters (and specify both <em>named</em> and <em>sequential</em> calling conventions), and relate a function definition to a concrete implementation. The vocabulary also provides terms to represent <a href="https://en.wikipedia.org/wiki/Memoization"><dfn>memoizing</dfn></a> the (potentially partial) application of a function to a particular data object, i.e., relating a particular input (plus any additional parameters) to a particular output.</p>
       <p>Consider the following example:</p>
       <pre>@prefix tfo:  &lt;https://vocab.methodandstructure.com/transformation#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
