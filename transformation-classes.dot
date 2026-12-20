@@ -14,7 +14,7 @@ digraph {
         dcat_Catalog [label="dcat:Catalog" target="_parent", href="https://www.w3.org/TR/vocab-dcat-2/#Class:Catalog"];
         dcat_DataService [label="dcat:DataService" target="_parent", href="https://www.w3.org/TR/vocab-dcat-2/#Class:Data_Service"];
         prov_SoftwareAgent [label="prov:SoftwareAgent", target="_parent", href="https://www.w3.org/TR/prov-o/#SoftwareAgent"];
-        rdf_Bag      [label="rdf:Bag", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_bag"];
+        rdf_Bag       [label="rdf:Bag", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_bag"];
         rdf_List      [label="rdf:List", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_list"];
         rdf_Property  [label="rdf:Property", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_property"];
         rdfs_Resource [label="rdfs:Resource", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_resource"];
@@ -101,7 +101,7 @@ digraph {
     // tfo_Transform -> tfo_content_type [label="tfo:returns"];
     tfo_Function  -> tfo_Function [label="tfo:precedes,\ntfo:follows"];
     tfo_Function  -> tfo_Insertion [label="tfo:triggers"];
-    tfo_Partial   -> tfo_Function [label="tfo:transform"];
+    tfo_Partial   -> tfo_Function [label="tfo:function"];
     tfo_Invocation -> tfo_Partial [label="tfo:completes"];
     tfo_Invocation -> rdfs_Resource [label="tfo:input"];
     tfo_Invocation -> rdfs_Resource [label="tfo:output"];

@@ -83,7 +83,7 @@ digraph {
     tfo_completes [label="tfo:completes", target="_parent", href="https://vocab.methodandstructure.com/transformation#completes"];
     tfo_input [label="tfo:input", target="_parent", href="https://vocab.methodandstructure.com/transformation#input"];
     tfo_output [label="tfo:output", target="_parent", href="https://vocab.methodandstructure.com/transformation#output"];
-    tfo_transform [label="tfo:transform", target="_parent", href="https://vocab.methodandstructure.com/transformation#transform"];
+    tfo_function [label="tfo:function", target="_parent", href="https://vocab.methodandstructure.com/transformation#function"];
 
     tfo_member [label="tfo:member", target="_parent", href="https://vocab.methodandstructure.com/transformation#member"];
     tfo_member_list [label="tfo:member-list", target="_parent", href="https://vocab.methodandstructure.com/transformation#member-list"];
@@ -98,7 +98,7 @@ digraph {
     subgraph {
         edge [style=dashed, label="rdfs:subPropertyOf"];
         tfo_prefers   -> tfo_returns;
-        tfo_transform -> tfo_input -> prov_used;
+        tfo_function -> tfo_input -> prov_used;
         tfo_output    -> prov_generated;
 
         tfo_first -> tfo_member;
@@ -138,7 +138,7 @@ digraph {
         tfo_Insertion -> tfo_condition;
         tfo_Insertion -> tfo_target;
 
-        tfo_Partial -> tfo_transform;
+        tfo_Partial -> tfo_function;
 
         tfo_Invocation -> tfo_completes;
         tfo_Invocation -> tfo_input;
@@ -169,7 +169,7 @@ digraph {
 
         tfo_next -> tfo_Queue;
 
-        tfo_transform -> tfo_Function;
+        tfo_function  -> tfo_Function;
         tfo_precedes  -> tfo_Function;
         tfo_follows   -> tfo_Function;
 

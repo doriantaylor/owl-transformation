@@ -97,7 +97,7 @@ ex:end a tfo:Parameter ;
 &lt;urn:uuid:1d85f168-1710-4bc8-b68b-c7513483c228&gt; a tfo:Invocation ;
   prov:startedAtTime "2020-01-20T16:46:27.043Z"^^xsd:dateTime ;
   prov:endedAtTime "2020-01-20T16:46:27.051Z"^^xsd:dateTime ;
-  tfo:transform ex:range ;
+  tfo:function ex:range ;
   tfo:input &lt;ni:///sha-256;fzhKzqnfAxmB9ICBwe00Dq3smuo43J2K-58uL_62t6Q&gt; ;
   ex:start 1234 ;
   ex:end 31337 ;
@@ -337,7 +337,7 @@ ex:end a tfo:Parameter ;
             <dt>Subclass of:</dt>
             <dd><a rel="rdfs:subClassOf" resource="prov:Activity" href="https://www.w3.org/TR/prov-o/#Activity"><code>prov:Activity</code></a></dd>
             <dt>Properties:</dt>
-            <dd><a rev="rdfs:domain" href="#transform"><code>tfo:transform</code></a></dd>
+            <dd><a rev="rdfs:domain" href="#funtion"><code>tfo:function</code></a></dd>
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
@@ -695,12 +695,14 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="transform" about="[tfo:transform]" typeof="owl:ObjectProperty owl:FunctionalProperty">
-          <h4 property="rdfs:label"><code>transform</code></h4>
-          <p property="rdfs:comment">Specifies the transform associated with this particular invocation.</p>
+        <section id="function" about="[tfo:function]" typeof="owl:ObjectProperty owl:FunctionalProperty">
+          <h4 property="rdfs:label"><code>function</code></h4>
+          <p property="rdfs:comment">Specifies the function associated with this particular invocation.</p>
           <dl>
             <dt>Subproperty of:</dt>
             <dd><a rel="rdfs:PropertyOf" resource="prov:used" href="https://www.w3.org/TR/prov-o/#used"><code>prov:used</code></a></dd>
+            <dt>Equivalent to:</dt>
+            <dd rel="owl:equivalentProperty"><code about="#transform" typeof="owl:DeprecatedProperty">tfo:transform</code></dd>
             <dt>Domain:</dt>
             <dd><a rel="rdfs:domain" href="#Partial"><code>tfo:Partial</code></a></dd>
             <dt>Range:</dt>

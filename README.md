@@ -110,7 +110,7 @@ Consider the following example:
     <urn:uuid:1d85f168-1710-4bc8-b68b-c7513483c228> a tfo:Invocation ;
       prov:startedAtTime "2020-01-20T16:46:27.043Z"^^xsd:dateTime ;
       prov:endedAtTime "2020-01-20T16:46:27.051Z"^^xsd:dateTime ;
-      tfo:transform ex:range ;
+      tfo:function ex:range ;
       tfo:input <ni:///sha-256;fzhKzqnfAxmB9ICBwe00Dq3smuo43J2K-58uL_62t6Q> ;
       ex:start 1234 ;
       ex:end 31337 ;
@@ -597,8 +597,8 @@ Subclass of:
 resource="prov:Activity"><code>prov:Activity</code></a>
 
 Properties:  
-<a href="https://vocab.methodandstructure.com/transformation#transform"
-rev="rdfs:domain"><code>tfo:transform</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#funtion"
+rev="rdfs:domain"><code>tfo:function</code></a>
 
 <a href="https://vocab.methodandstructure.com/transformation#"
 rel="rdfs:isDefinedBy">Back to Top</a>
@@ -1243,16 +1243,19 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
-<div id="transform" class="section" about="[tfo:transform]"
+<div id="function" class="section" about="[tfo:function]"
 typeof="owl:ObjectProperty owl:FunctionalProperty">
 
-#### `transform`
+#### `function`
 
-Specifies the transform associated with this particular invocation.
+Specifies the function associated with this particular invocation.
 
 Subproperty of:  
 <a href="https://www.w3.org/TR/prov-o/#used" rel="rdfs:PropertyOf"
 resource="prov:used"><code>prov:used</code></a>
+
+Equivalent to:  
+`tfo:transform`
 
 Domain:  
 <a href="https://vocab.methodandstructure.com/transformation#Partial"
