@@ -9,29 +9,7 @@ Created
 June 4, 2014
 
 Updated  
-January 20, 2020
-
-April 10, 2020
-
-June 10, 2020
-
-July 2, 2020
-
-August 27, 2023
-
-September 6, 2023
-
-October 9, 2023
-
-January 30, 2024
-
-October 16, 2024
-
-November 25, 2024
-
-December 3, 2024
-
-October 7, 2025
+December 21, 2026
 
 Namespace URI  
 [`https://vocab.methodandstructure.com/transformation#`](https://vocab.methodandstructure.com/transformation#)
@@ -48,10 +26,10 @@ Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a>
 resource="http://www.w3.org/ns/prov#"><span property="rdfs:label">W3C
 PROVenance Interchange Ontology (PROV-O)</span></a>
 
-This document defines a vocabulary for representing the description and
-application of <span class="dfn">pure functions</span> that transform
-byte segments. It is intended primarily for functions over
-<span class="abbr">HTTP</span>
+This document defines a vocabulary ultimately for representing the
+description and application of <span class="dfn">pure functions</span>
+that transform byte segments. It is intended primarily for functions
+over <span class="abbr">HTTP</span>
 <span class="dfn">representations</span>—i.e., the actual literal
 payloads of <span class="abbr">HTTP</span> messages—but can be used to
 represent other such functions.
@@ -86,7 +64,7 @@ Consider the following example:
     @prefix prov: <http://www.w3.org/ns/prov#> .
     @prefix ex:   <https://example.club/#> .
 
-    ex:range a tfo:Function ;
+    ex:range a tfo:Transform ;
       skos:prefLabel "Byte Range"@en ;
       skos:description "Select a subset of bytes from a given segment."@en ;
       tfo:accepts "*/*"^^tfo:content-type ;
@@ -150,43 +128,9 @@ it took to execute the function over the input.
 src="https://vocab.methodandstructure.com/transformation-classes" />
 </figure>
 
-<div id="sec-bundles" class="section">
-
-### Bundles
-
-The Transformation Functions Ontology includes a basic bundling class
-that affords the reuse of parameters, e.g. for configuration.
-
-<div id="Bundle" class="section" about="[tfo:Bundle]"
-typeof="owl:Class">
-
-#### `Bundle`
-
-This class provides a basic mechanism to yoke a set of transformation
-functions together.
-
-Subclass of:  
-<a href="https://www.w3.org/TR/vocab-dcat-2/#Class:Catalog"
-rel="rdfs:subClassOf"
-resource="dcat:Catalog"><code>dcat:Catalog</code></a>
-
-<a href="https://www.w3.org/TR/prov-o/#SoftwareAgent"
-rel="rdfs:subClassOf"
-resource="prov:SoftwareAgent"><code>prov:SoftwareAgent</code></a>
-
-Properties:  
-[`tfo:implementation`](https://vocab.methodandstructure.com/transformation#implementation)
-
-<a href="https://vocab.methodandstructure.com/transformation#"
-rel="rdfs:isDefinedBy">Back to Top</a>
-
-</div>
-
-</div>
-
 <div id="sec-transforms" class="section">
 
-### Transforms
+### Functions & Transforms
 
 A `tfo:Function` is essentially a function definition, specifying input
 and output constraints, and parameters in both named and positional
@@ -212,6 +156,28 @@ Properties:
 
 [*`tfo:parameter-list`*](https://vocab.methodandstructure.com/transformation#parameter-list)
 
+[`tfo:implementation`](https://vocab.methodandstructure.com/transformation#implementation)
+
+[`tfo:range`](https://vocab.methodandstructure.com/transformation#range)
+
+<a href="https://vocab.methodandstructure.com/transformation#"
+rel="rdfs:isDefinedBy">Back to Top</a>
+
+</div>
+
+<div id="Transform" class="section" about="[tfo:Transform]"
+typeof="owl:Class">
+
+#### `Transform`
+
+A `tfo:Transform` is a `tfo:Function` that implicitly operates over byte
+segments. .
+
+Subclass of:  
+<a href="https://vocab.methodandstructure.com/transformation#Function"
+rel="rdfs:subClassOf"><code>tfo:Function</code></a>
+
+Properties:  
 [*`tfo:accepts`*](https://vocab.methodandstructure.com/transformation#accepts)
 
 [*`tfo:returns`*](https://vocab.methodandstructure.com/transformation#returns)
@@ -224,17 +190,10 @@ Properties:
 
 [`tfo:triggers`](https://vocab.methodandstructure.com/transformation#triggers)
 
-[`tfo:by-uri`](https://vocab.methodandstructure.com/transformation#by-uri)
-
-[`tfo:not-by-uri`](https://vocab.methodandstructure.com/transformation#not-by-uri)
-
-<a href="https://vocab.methodandstructure.com/transformation#"
-rel="rdfs:isDefinedBy">Back to Top</a>
-
 </div>
 
 <div id="MarkupTransform" class="section" about="[tfo:MarkupTransform]"
-typeof="owl:Class">
+typeof="owl:Class owl:DeprecatedClass">
 
 #### ~~`MarkupTransform`~~
 
@@ -245,8 +204,8 @@ This class has been deprecated since it only made sense in 2020 when
 this vocabulary was being used in a different context.
 
 Subclass of:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:subClassOf"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:subClassOf"><code>tfo:Transform</code></a>
 
 Properties:  
 [~~`tfo:by-xpath`~~](https://vocab.methodandstructure.com/transformation#by-xpath)
@@ -402,6 +361,101 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
+<div id="sec-invocation" class="section">
+
+### Function Invocation
+
+Recording partial and full function invocations is important for
+*memoizing* computations.
+
+<div id="Invocation" class="section" about="[tfo:Invocation]"
+typeof="owl:Class">
+
+#### `Invocation`
+
+This class represents an invocation of a transformation function,
+connecting a specific input and scalar parameters with its output.
+
+This class supersedes `tfo:Application`, which has been deprecated due
+to being too easily confused with a software application versus the
+application of a function.
+
+Subclass of:  
+<a href="https://vocab.methodandstructure.com/transformation#Partial"
+rel="rdfs:subClassOf"><code>tfo:Partial</code></a>
+
+Equivalent to:  
+~~`tfo:Application`~~
+
+Properties:  
+<a href="https://vocab.methodandstructure.com/transformation#completes"
+rev="rdfs:domain"><code>tfo:completes</code></a>
+
+<a href="https://vocab.methodandstructure.com/transformation#input"
+rev="rdfs:domain"><code>tfo:input</code></a>
+
+<a href="https://vocab.methodandstructure.com/transformation#output"
+rev="rdfs:domain"><code>tfo:output</code></a>
+
+</div>
+
+<div id="Partial" class="section" about="[tfo:Partial]"
+typeof="owl:Class">
+
+#### `Partial`
+
+This class represents a *partial* application of a transformation
+function, affording the encapsulation and re-use of existing parameters.
+
+Subclass of:  
+<a href="https://www.w3.org/TR/prov-o/#Activity" rel="rdfs:subClassOf"
+resource="prov:Activity"><code>prov:Activity</code></a>
+
+Properties:  
+<a href="https://vocab.methodandstructure.com/transformation#function"
+rev="rdfs:domain"><code>tfo:function</code></a>
+
+<a href="https://vocab.methodandstructure.com/transformation#"
+rel="rdfs:isDefinedBy">Back to Top</a>
+
+</div>
+
+</div>
+
+<div id="sec-bundles" class="section">
+
+### Bundles
+
+The Transformation Functions Ontology includes a basic bundling class
+that affords the reuse of parameters, e.g. for configuration.
+
+<div id="Bundle" class="section" about="[tfo:Bundle]"
+typeof="owl:Class">
+
+#### `Bundle`
+
+This class provides a basic mechanism to yoke a set of transformation
+functions together.
+
+Subclass of:  
+<a href="https://www.w3.org/TR/vocab-dcat-2/#Class:Catalog"
+rel="rdfs:subClassOf"
+resource="dcat:Catalog"><code>dcat:Catalog</code></a>
+
+<a href="https://www.w3.org/TR/prov-o/#SoftwareAgent"
+rel="rdfs:subClassOf"
+resource="prov:SoftwareAgent"><code>prov:SoftwareAgent</code></a>
+
+Properties:  
+[`tfo:implementation`](https://vocab.methodandstructure.com/transformation#implementation)
+
+<a href="https://vocab.methodandstructure.com/transformation#"
+rel="rdfs:isDefinedBy">Back to Top</a>
+
+</div>
+
+</div>
+
 <div id="sec-queues" class="section">
 
 ### Queues
@@ -546,67 +600,6 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
-<div id="sec-invocation" class="section">
-
-### Function Invocation
-
-Recording partial and full function invocations is important for
-*memoizing* computations.
-
-<div id="Invocation" class="section" about="[tfo:Invocation]"
-typeof="owl:Class">
-
-#### `Invocation`
-
-This class represents an invocation of a transformation function,
-connecting a specific input and scalar parameters with its output.
-
-This class supersedes `tfo:Application`, which has been deprecated due
-to being too easily confused with a software application versus the
-application of a function.
-
-Subclass of:  
-<a href="https://vocab.methodandstructure.com/transformation#Partial"
-rel="rdfs:subClassOf"><code>tfo:Partial</code></a>
-
-Equivalent to:  
-~~`tfo:Application`~~
-
-Properties:  
-<a href="https://vocab.methodandstructure.com/transformation#completes"
-rev="rdfs:domain"><code>tfo:completes</code></a>
-
-<a href="https://vocab.methodandstructure.com/transformation#input"
-rev="rdfs:domain"><code>tfo:input</code></a>
-
-<a href="https://vocab.methodandstructure.com/transformation#output"
-rev="rdfs:domain"><code>tfo:output</code></a>
-
-</div>
-
-<div id="Partial" class="section" about="[tfo:Partial]"
-typeof="owl:Class">
-
-#### `Partial`
-
-This class represents a *partial* application of a transformation
-function, affording the encapsulation and re-use of existing parameters.
-
-Subclass of:  
-<a href="https://www.w3.org/TR/prov-o/#Activity" rel="rdfs:subClassOf"
-resource="prov:Activity"><code>prov:Activity</code></a>
-
-Properties:  
-<a href="https://vocab.methodandstructure.com/transformation#funtion"
-rev="rdfs:domain"><code>tfo:function</code></a>
-
-<a href="https://vocab.methodandstructure.com/transformation#"
-rel="rdfs:isDefinedBy">Back to Top</a>
-
-</div>
-
-</div>
-
 </div>
 
 <div id="ch-properties" class="section">
@@ -709,6 +702,33 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
+<div id="range" class="section" about="[tfo:range]"
+typeof="owl:ObjectProperty">
+
+#### `range`
+
+Defines the *range* of a function as an <span class="abbr">RDF</span>
+class.
+
+Thi is distinct from `tfo:returns`, which concerns the literal
+serialized bytes of the representation of the output of a transform.
+
+An `rdfs:Datatype` is a subclass of `rdfs:Class`, making it a perfectly
+acceptable range.
+
+Domain:  
+<a href="https://vocab.methodandstructure.com/transformation#Function"
+rel="rdfs:domain"><code>tfo:Function</code></a>
+
+Range:  
+<a href="https://www.w3.org/TR/rdf11-schema/#ch_class" rel="rdfs:range"
+resource="rdfs:Class"><code>rdfs:Class</code></a>
+
+<a href="https://vocab.methodandstructure.com/transformation#"
+rel="rdfs:isDefinedBy">Back to Top</a>
+
+</div>
+
 <div id="implementation" class="section" about="[tfo:implementation]"
 typeof="owl:ObjectProperty owl:FunctionalProperty">
 
@@ -720,8 +740,13 @@ The URI is meant to be dereferenced by an internal implementation, e.g.
 `file:`, `jar:`, or an idiosyncratic scheme like `urn:x-python:`.
 
 Domain:  
+<span about="_:uo51" rel="owl:unionOf" resource="_:q51">
+<a href="https://vocab.methodandstructure.com/transformation#Function"
+about="_:q51" rel="rdf:first"><code>tfo:Function</code></a>
+<span about="_:q51" rel="rdf:rest" resource="_:q52">∪</span>
 <a href="https://vocab.methodandstructure.com/transformation#Bundle"
-rel="rdfs:domain"><code>tfo:Bundle</code></a>
+about="_:q52" rel="rdf:first"><code>tfo:Bundle</code></a>
+<span about="_:q52" rel="rdf:rest" resource="rdf:nil"></span> </span>
 
 Range:  
 <a href="https://www.w3.org/TR/rdf11-schema/#ch_resource"
@@ -822,7 +847,7 @@ typeof="owl:ObjectProperty">
 #### `universe`
 
 Specifies the container that contains the “universe” of values that a
-paramter can take.
+parameter can take.
 
 Domain:  
 <a href="https://vocab.methodandstructure.com/transformation#Parameter"
@@ -964,7 +989,7 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 <div id="sec-specifying-queues" class="section">
 
-### Specifying Queues
+### Specifying Transform Queues
 
 These properties all have to do with providing hints to topological
 sorts of transforms within queues, or otherwise explicit sequences.
@@ -1020,16 +1045,16 @@ typeof="owl:ObjectProperty">
 
 #### `precedes`
 
-Specifies one or more `tfo:Function` that the subject must *precede* in
+Specifies one or more `tfo:Transform` that the subject must *precede* in
 a queue.
 
 Domain:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:domain"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:domain"><code>tfo:Transform</code></a>
 
 Range:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:range"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:range"><code>tfo:Transform</code></a>
 
 Inverse of:  
 <a href="https://vocab.methodandstructure.com/transformation#follows"
@@ -1045,16 +1070,16 @@ typeof="owl:ObjectProperty">
 
 #### `follows`
 
-Specifies one or more `tfo:Function` that the subject must *follow* in a
-queue.
+Specifies one or more `tfo:Transform` that the subject must *follow* in
+a queue.
 
 Domain:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:domain"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:domain"><code>tfo:Transform</code></a>
 
 Range:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:range"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:range"><code>tfo:Transform</code></a>
 
 Inverse of:  
 <a href="https://vocab.methodandstructure.com/transformation#precedes"
@@ -1102,8 +1127,8 @@ rel="rdfs:domain"><code>tfo:Queue</code></a>
 
 Range:  
 <span about="_:uo41" rel="owl:unionOf" resource="_:q42">
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-about="_:q42" rel="rdf:first"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+about="_:q42" rel="rdf:first"><code>tfo:Transform</code></a>
 <span about="_:q42" rel="rdf:rest" resource="_:q43">∪</span>
 <a href="https://vocab.methodandstructure.com/transformation#Partial"
 about="_:q43" rel="rdf:first"><code>tfo:Partial</code></a>
@@ -1131,8 +1156,8 @@ rel="rdfs:domain"><code>tfo:Queue</code></a>
 
 Range:  
 <span about="_:uo42" rel="owl:unionOf" resource="_:q44">
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-about="_:q44" rel="rdf:first"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+about="_:q44" rel="rdf:first"><code>tfo:Transform</code></a>
 <span about="_:q44" rel="rdf:rest" resource="_:q45">∪</span>
 <a href="https://vocab.methodandstructure.com/transformation#Partial"
 about="_:q45" rel="rdf:first"><code>tfo:Partial</code></a>
@@ -1156,12 +1181,12 @@ typeof="owl:ObjectProperty">
 
 #### `triggers`
 
-A `tfo:Function` can trigger an `tfo:Insertion` event on a certain
+A `tfo:Transform` can trigger an `tfo:Insertion` event on a certain
 condition (e.g., successful completion).
 
 Domain:  
-<a href="https://vocab.methodandstructure.com/transformation#Function"
-rel="rdfs:domain"><code>tfo:Function</code></a>
+<a href="https://vocab.methodandstructure.com/transformation#Transform"
+rel="rdfs:domain"><code>tfo:Transform</code></a>
 
 Range:  
 <a href="https://vocab.methodandstructure.com/transformation#Insertion"
@@ -1215,9 +1240,9 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
-<div id="sec-applying-transformations" class="section">
+<div id="sec-applying-functions" class="section">
 
-### Applying Transformations
+### Applying Functions
 
 This group of properties is responsible for relating `tfo:Function` to
 the actual data objects they transform.
@@ -1335,7 +1360,7 @@ constitutes valid input for a transform. We can do this either by URI or
 by XPath.
 
 <div id="by-uri" class="section" about="[tfo:by-uri]"
-typeof="owl:DatatypeProperty">
+typeof="owl:DatatypeProperty owl:DeprecatedProperty">
 
 #### `by-uri`
 
@@ -1355,7 +1380,7 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 </div>
 
 <div id="not-by-uri" class="section" about="[tfo:not-by-uri]"
-typeof="owl:DatatypeProperty">
+typeof="owl:DatatypeProperty owl:DeprecatedProperty">
 
 #### `not-by-uri`
 
@@ -1375,7 +1400,7 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 </div>
 
 <div id="prefix" class="section" about="[tfo:prefix]"
-typeof="owl:ObjectProperty">
+typeof="owl:ObjectProperty owl:DeprecatedProperty">
 
 #### `prefix`
 
@@ -1400,7 +1425,7 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 </div>
 
 <div id="by-xpath" class="section" about="[tfo:by-xpath]"
-typeof="owl:DatatypeProperty">
+typeof="owl:DatatypeProperty owl:DeprecatedProperty">
 
 #### ~~`by-xpath`~~
 
@@ -1422,7 +1447,7 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 </div>
 
 <div id="not-by-xpath" class="section" about="[tfo:not-by-xpath]"
-typeof="owl:DatatypeProperty">
+typeof="owl:DatatypeProperty owl:DeprecatedProperty">
 
 #### ~~`not-by-xpath`~~
 
@@ -1534,12 +1559,13 @@ typeof="rdfs:Datatype">
 An RDF term represented as either a CURIE (prefixed term) or IRI.
 
 Union of:  
-(<a href="https://www.w3.org/TR/xmlschema11-2/#QName" rel="rdf:first"
+<span rel="owl:unionOf"
+resource="_:EhqnOGqdpRyTaU1V4IOG9J">(<a href="https://www.w3.org/TR/xmlschema11-2/#QName" rel="rdf:first"
 resource="xsd:QName"><code>xsd:QName</code></a> <span rel="rdf:rest"
 resource="_:E0hqEbAJ28y0otPLbGJzOI">∪
 <a href="https://www.w3.org/TR/xmlschema11-2/#anyURI" rel="rdf:first"
 resource="xsd:anyURI"><code>xsd:anyURI</code></a><span rel="rdf:rest"
-resource="rdf:nil">)</span></span>
+resource="rdf:nil">)</span></span></span>
 
 <a href="https://vocab.methodandstructure.com/transformation#"
 rel="rdfs:isDefinedBy">Back to Top</a>
@@ -1576,5 +1602,26 @@ rel="rdfs:isDefinedBy">Back to Top</a>
   XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a>
 - <a href="https://www.iana.org/assignments/media-types/media-types.xhtml"
   rel="dct:references">Media Types (<abbr>IANA</abbr>)</a>
+
+</div>
+
+<div id="ch-changges" class="section">
+
+## Changes
+
+- June 4, 2014
+- January 20, 2020
+- April 10, 2020
+- June 10, 2020
+- July 2, 2020
+- August 27, 2023
+- September 6, 2023
+- October 9, 2023
+- January 30, 2024
+- October 16, 2024
+- November 25, 2024
+- December 3, 2024
+- October 7, 2025
+- December 21, 2026
 
 </div>

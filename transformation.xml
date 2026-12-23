@@ -404,6 +404,7 @@ ex:end a tfo:Parameter ;
           <p property="rdfs:comment">Defines the <em>range</em> of a function as an <abbr>RDF</abbr> class.</p>
           <aside role="note">
             <p property="skos:usageNote">Thi is distinct from <code>tfo:returns</code>, which concerns the literal serialized bytes of the representation of the output of a transform.</p>
+          </aside>
           <aside role="note">
             <p property="skos:usageNote">An <code>rdfs:Datatype</code> is a subclass of <code>rdfs:Class</code>, making it a perfectly acceptable range.</p>
           </aside>
