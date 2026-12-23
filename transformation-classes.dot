@@ -18,7 +18,8 @@ digraph {
         rdf_List      [label="rdf:List", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_list"];
         rdf_Property  [label="rdf:Property", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_property"];
         rdfs_Resource [label="rdfs:Resource", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_resource"];
-        rdfs_Datatype [label="rdfs:Resource", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_datatype"];
+        rdfs_Class [label="rdfs:Class", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_class"];
+        rdfs_Datatype [label="rdfs:Datatype", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_datatype"];
 	rdfs_Literal [label="rdfs:Literal", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_literal"];
 	rdfs_Container [label="rdfs:Container", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_container"];
         http_StatusCode [label="http:StatusCode", target="_parent", href="https://www.w3.org/TR/HTTP-in-RDF10/#StatusCodeClass"];
@@ -35,6 +36,7 @@ digraph {
     tfo_Range [label="tfo:Range", target="_parent", href="https://vocab.methodandstructure.com/transformation#Range"];
     tfo_Partial [label="tfo:Partial", target="_parent", href="https://vocab.methodandstructure.com/transformation#Partial"];
     tfo_Function [label="tfo:Function", target="_parent", href="https://vocab.methodandstructure.com/transformation#Function"];
+    tfo_Transform [label="tfo:Transform", target="_parent", href="https://vocab.methodandstructure.com/transformation#Transform"];
     // tfo_MarkupTransform [label="tfo:MarkupTransform", target="_parent", href="https://vocab.methodandstructure.com/transformation#MarkupTransform"];
     tfo_Queue [label="tfo:Queue", target="_parent", href="https://vocab.methodandstructure.com/transformation#Queue"];
     tfo_StrictQueue [label="tfo:StrictQueue", target="_parent", href="https://vocab.methodandstructure.com/transformation#StrictQueue"];
@@ -78,6 +80,7 @@ digraph {
         // tfo_MarkupTransform  -> tfo_Transform -> dcat_DataService;
         tfo_Function         -> dcat_DataService -> dcat_Resource;
         tfo_Function         -> prov_Entity;
+        tfo_Transform        -> tfo_Function;
         tfo_Composite        -> tfo_Parameter -> rdf_Property;
         tfo_ParameterList    -> rdf_List;
         tfo_iregexp          -> tfo_regexp;
@@ -86,7 +89,9 @@ digraph {
         tfo_Insertion        -> tfo_Queue;
         tfo_FunctionList     -> rdf_List;
 	tfo_Range            -> rdfs_Container;
-
+    }
+    subgraph {
+        edge [style=dashed];
 	tfo_Composite -> rdf_Bag [label="rdfs:range"];
 	tfo_Composite -> rdf_List [label="rdfs:range"];
 	tfo_Composite -> tfo_Range [label="rdfs:range"];
@@ -95,13 +100,15 @@ digraph {
     // main relations
 
     tfo_Bundle -> rdfs_Resource [label="tfo:implementation"];
+    tfo_Function -> rdfs_Resource [label="tfo:implementation"];
+    tfo_Function -> rdfs_Class [label="tfo:range"];
     dcat_Resource -> tfo_Parameter [label="tfo:parameter"];
     dcat_Resource -> tfo_ParameterList [label="tfo:parameter-list"];
     dcat_DataService -> tfo_content_type [label="tfo:accepts,\ntfo:returns"];
     // tfo_Transform -> tfo_content_type [label="tfo:returns"];
-    tfo_Function  -> tfo_Function [label="tfo:precedes,\ntfo:follows"];
-    tfo_Function  -> tfo_Insertion [label="tfo:triggers"];
-    tfo_Partial   -> tfo_Function [label="tfo:function"];
+    tfo_Transform  -> tfo_Transform [label="tfo:precedes,\ntfo:follows"];
+    tfo_Transform  -> tfo_Insertion [label="tfo:triggers"];
+    tfo_Partial   -> tfo_Transform [label="tfo:function"];
     tfo_Invocation -> tfo_Partial [label="tfo:completes"];
     tfo_Invocation -> rdfs_Resource [label="tfo:input"];
     tfo_Invocation -> rdfs_Resource [label="tfo:output"];
@@ -118,14 +125,14 @@ digraph {
     tfo_Range -> rdfs_Literal [label="tfo:high"];
 
     tfo_Queue -> tfo_Queue [label="tfo:next"];
-    tfo_Queue -> tfo_Function [label="tfo:member,\ntfo:first,\ntfo:last"];
+    tfo_Queue -> tfo_Transform [label="tfo:member,\ntfo:first,\ntfo:last"];
     tfo_Queue -> tfo_Partial [label="tfo:member,\ntfo:first,\ntfo:last"];
     tfo_Queue -> tfo_FunctionList [label="tfo:member-list"];
 
     tfo_Insertion -> tfo_Queue [label="tfo:target"];
     tfo_Insertion -> http_StatusCode [label="tfo:condition"];
 
-    tfo_Function -> tfo_regexp [label="tfo:by-uri,\ntfo:not-by-uri"];
+    tfo_Transform -> tfo_regexp [label="tfo:by-uri,\ntfo:not-by-uri"];
     //tfo_MarkupTransform -> tfo_xpath [label="tfo:by-xpath,\ntfo:not-by-xpath"];
 
     subgraph {

@@ -40,18 +40,7 @@
         <dt>Created</dt>
         <dd property="dct:created" datatype="xsd:dateTime" content="2014-06-05T03:06:58Z">June 4, 2014</dd>
         <dt>Updated</dt>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2020-01-20T06:05:13Z">January 20, 2020</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2020-04-11T02:51:52Z">April 10, 2020</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2020-06-10T18:27:35Z">June 10, 2020</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2020-07-03T04:49:40Z">July 2, 2020</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2023-08-27T00:30:09Z">August 27, 2023</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2023-09-06T20:54:02Z">September 6, 2023</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2023-10-09T19:04:07Z">October 9, 2023</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2024-01-31T03:26:41Z">January 30, 2024</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2024-10-16T02:03:59Z">October 16, 2024</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2024-11-26T04:18:22Z">November 25, 2024</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2024-12-04T00:09:05Z">December 3, 2024</dd>
-        <dd property="dct:modified" datatype="xsd:dateTime" content="2025-10-07T12:32:17Z">October 7, 2025</dd>
+        <dd property="dct:modified" datatype="xsd:dateTime" content="2026-12-22T03:28:01Z">December 21, 2026</dd>
         <dt>Namespace URI</dt>
         <dd><a href="#"><code>https://vocab.methodandstructure.com/transformation#</code></a></dd>
         <dt>Preferred Namespace Prefix</dt>
@@ -60,7 +49,7 @@
         <dd><a about="#" rel="owl:imports" resource="http://www.w3.org/2001/XMLSchema#" href="https://www.w3.org/TR/xmlschema11-2/">W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a></dd>
         <dd><a about="#" rel="owl:imports" resource="http://www.w3.org/ns/prov#" href="https://www.w3.org/TR/prov-o/"><span property="rdfs:label">W3C PROVenance Interchange Ontology (PROV-O)</span></a></dd>
       </dl>
-      <p property="rdfs:comment dct:description">This document defines a vocabulary for representing the description and application of <dfn>pure functions</dfn> that transform byte segments. It is intended primarily for functions over <abbr>HTTP</abbr> <dfn>representations</dfn>&#x2014;i.e., the actual literal payloads of <abbr>HTTP</abbr> messages&#x2014;but can be used to represent other such functions.</p>
+      <p property="rdfs:comment dct:description">This document defines a vocabulary ultimately for representing the description and application of <dfn>pure functions</dfn> that transform byte segments. It is intended primarily for functions over <abbr>HTTP</abbr> <dfn>representations</dfn>&#x2014;i.e., the actual literal payloads of <abbr>HTTP</abbr> messages&#x2014;but can be used to represent other such functions.</p>
       <p>Many, if not most Web content manipulation tasks are concerned exclusively with <em>representations</em>: the literal <em>contents</em> of <abbr>HTTP</abbr> <em>messages</em>, rather than abstract or internal representations. Such manipulations may include excerpting and rearranging files, compressing and decompressing, cropping and resizing images, and converting between data formats. If we separate these operations from other <em>development</em> tasks, we can reuse them.</p>
       <p>The purpose of this vocabulary is to provide a mechanism for identifying <dfn>pure functions</dfn> that transform opaque data segments (like <abbr>HTTP</abbr> response bodies) and perhaps take additional scalar parameters (and specify both <em>named</em> and <em>sequential</em> calling conventions), and relate a function definition to a concrete implementation. The vocabulary also provides terms to represent <a href="https://en.wikipedia.org/wiki/Memoization"><dfn>memoizing</dfn></a> the (potentially partial) application of a function to a particular data object, i.e., relating a particular input (plus any additional parameters) to a particular output.</p>
       <p>Consider the following example:</p>
@@ -73,7 +62,7 @@
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix ex:   &lt;https://example.club/#&gt; .
 
-ex:range a tfo:Function ;
+ex:range a tfo:Transform ;
   skos:prefLabel "Byte Range"@en ;
   skos:description "Select a subset of bytes from a given segment."@en ;
   tfo:accepts "*/*"^^tfo:content-type ;
@@ -110,24 +99,8 @@ ex:end a tfo:Parameter ;
       <figure>
         <object data="transformation-classes.svg"><img src="transformation-classes" alt=""/></object>
       </figure>
-      <section id="sec-bundles">
-        <h3>Bundles</h3>
-        <p>The Transformation Functions Ontology includes a basic bundling class that affords the reuse of parameters, e.g. for configuration.</p>
-        <section id="Bundle" about="[tfo:Bundle]" typeof="owl:Class">
-          <h4 property="rdfs:label"><code>Bundle</code></h4>
-          <p property="rdfs:comment">This class provides a basic mechanism to yoke a set of transformation functions together.</p>
-          <dl>
-            <dt>Subclass of:</dt>
-            <dd><a rel="rdfs:subClassOf" resource="dcat:Catalog" href="https://www.w3.org/TR/vocab-dcat-2/#Class:Catalog"><code>dcat:Catalog</code></a></dd>
-            <dd><a rel="rdfs:subClassOf" resource="prov:SoftwareAgent" href="https://www.w3.org/TR/prov-o/#SoftwareAgent"><code>prov:SoftwareAgent</code></a></dd>
-            <dt>Properties:</dt>
-            <dd rev="rdfs:domain"><a href="#implementation"><code>tfo:implementation</code></a></dd>
-          </dl>
-          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
-        </section>
-      </section>
       <section id="sec-transforms">
-        <h3>Transforms</h3>
+        <h3>Functions &amp; Transforms</h3>
         <p>A <code>tfo:Function</code> is essentially a function definition, specifying input and output constraints, and parameters in both named and positional representations.</p>
         <section id="Function" about="[tfo:Function]" typeof="owl:Class">
           <h4 property="rdfs:label"><code>Function</code></h4>
@@ -140,18 +113,27 @@ ex:end a tfo:Parameter ;
             <!-- WTF HTML5 -->
             <dd about="dcat:DataService" rev="rdfs:domain"><a href="#parameter"><em><code>tfo:parameter</code></em></a></dd>
             <dd about="dcat:DataService" rev="rdfs:domain"><a href="#parameter-list"><em><code>tfo:parameter-list</code></em></a></dd>
+            <dd rev="rdfs:domain"><a href="#implementation"><code>tfo:implementation</code></a></dd>
+            <dd rev="rdfs:domain"><a href="#range"><code>tfo:range</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        <section id="Transform" about="[tfo:Transform]" typeof="owl:Class">
+          <h4 property="rdfs:label"><code>Transform</code></h4>
+          <p property="rdfs:comment">A <code>tfo:Transform</code> is a <code>tfo:Function</code> that implicitly operates over byte segments. .</p>
+          <dl>
+            <dt>Subclass of:</dt>
+            <dd><a rel="rdfs:subClassOf" href="#Function"><code>tfo:Function</code></a></dd>
+            <dt>Properties:</dt>
             <dd about="dcat:DataService" rev="rdfs:domain"><a href="#accepts"><em><code>tfo:accepts</code></em></a></dd>
             <dd about="dcat:DataService" rev="rdfs:domain"><a href="#returns"><em><code>tfo:returns</code></em></a></dd>
             <dd rev="rdfs:domain"><a href="#prefers"><code>tfo:prefers</code></a></dd>
             <dd rev="rdfs:domain"><a href="#precedes"><code>tfo:precedes</code></a></dd>
             <dd rev="rdfs:domain"><a href="#follows"><code>tfo:follows</code></a></dd>
             <dd rev="rdfs:domain"><a href="#triggers"><code>tfo:triggers</code></a></dd>
-            <dd rev="rdfs:domain"><a href="#by-uri"><code>tfo:by-uri</code></a></dd>
-            <dd rev="rdfs:domain"><a href="#not-by-uri"><code>tfo:not-by-uri</code></a></dd>
           </dl>
-          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="MarkupTransform" about="[tfo:MarkupTransform]" typeof="owl:Class">
+        <section id="MarkupTransform" about="[tfo:MarkupTransform]" typeof="owl:Class owl:DeprecatedClass">
           <h4><del property="owl:deprecated" datatype="xsd:boolean" content="true"><code property="rdfs:label">MarkupTransform</code></del></h4>
           <p property="rdfs:comment">This class represents the set of transformation functions that operate exclusively over (HTML/XML) markup.</p>
           <aside role="note" property="skos:note">
@@ -159,7 +141,7 @@ ex:end a tfo:Parameter ;
           </aside>
           <dl>
             <dt>Subclass of:</dt>
-            <dd><a rel="rdfs:subClassOf" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:subClassOf" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Properties:</dt>
             <dd rev="rdfs:domain"><a href="#by-xpath"><del><code>tfo:by-xpath</code></del></a></dd>
             <dd rev="rdfs:domain"><a href="#not-by-xpath"><del><code>tfo:not-by-xpath</code></del></a></dd>
@@ -181,8 +163,8 @@ ex:end a tfo:Parameter ;
               <a rel="owl:onProperty" resource="rdfs:domain" href="https://www.w3.org/TR/rdf11-schema/#ch_domain"><code>rdfs:domain</code></a> &#x2208;
               <span rel="owl:allValuesFrom" resource="_:E0U5-E-2m20e9akyFS7CJK">
                 <span rel="owl:unionOf" resource="_:ERYaN15IEBIX5V9Qjn1gSJ">(<a rel="rdf:first" href="#Partial"><code>tfo:Partial</code></a> <span about="_:ERYaN15IEBIX5V9Qjn1gSJ" rel="rdf:rest" resource="_:Elw4xkTlnNqDG4rt5jhIUJ">&#x222a;</span> <a about="_:Elw4xkTlnNqDG4rt5jhIUJ" rel="rdf:first" href="#Bundle"><code>tfo:Bundle</code></a><span about="_:Elw4xkTlnNqDG4rt5jhIUJ" rel="rdf:rest" resource="rdf:nil">)</span>
-              </span>
-              </span></dd>
+                </span>
+            </span></dd>
             <dt>Properties:</dt>
             <dd><a rev="rdfs:domain" href="#default"><code>tfo:default</code></a></dd>
             <dd><a rev="rdfs:domain" href="#empty"><code>tfo:empty</code></a></dd>
@@ -236,6 +218,54 @@ ex:end a tfo:Parameter ;
 	  </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
 	</section>
+      </section>
+      <section id="sec-invocation">
+        <h3>Function Invocation</h3>
+        <p>Recording partial and full function invocations is important for <em>memoizing</em> computations.</p>
+        <section id="Invocation" about="[tfo:Invocation]" typeof="owl:Class">
+          <h4 property="rdfs:label"><code>Invocation</code></h4>
+          <p property="rdfs:comment">This class represents an invocation of a transformation function, connecting a specific input and scalar parameters with its output.</p>
+          <aside role="note" property="skos:note">
+            <p>This class supersedes <code>tfo:Application</code>, which has been deprecated due to being too easily confused with a software application versus the application of a function.</p>
+          </aside>
+          <dl>
+            <dt>Subclass of:</dt>
+            <dd><a rel="rdfs:subClassOf" href="#Partial"><code>tfo:Partial</code></a></dd>
+            <dt>Equivalent to:</dt>
+            <dd><code rel="owl:equivalentClass" resource="#Application" typeof="owl:Class"><del property="owl:deprecated" datatype="xsd:boolean" content="true">tfo:Application</del></code></dd>
+            <dt>Properties:</dt>
+            <dd><a rev="rdfs:domain" href="#completes"><code>tfo:completes</code></a></dd>
+            <dd><a rev="rdfs:domain" href="#input"><code>tfo:input</code></a></dd>
+            <dd><a rev="rdfs:domain" href="#output"><code>tfo:output</code></a></dd>
+          </dl>
+        </section>
+        <section id="Partial" about="[tfo:Partial]" typeof="owl:Class">
+          <h4 property="rdfs:label"><code>Partial</code></h4>
+          <p property="rdfs:comment">This class represents a <em>partial</em> application of a transformation function, affording the encapsulation and re-use of existing parameters.</p>
+          <dl>
+            <dt>Subclass of:</dt>
+            <dd><a rel="rdfs:subClassOf" resource="prov:Activity" href="https://www.w3.org/TR/prov-o/#Activity"><code>prov:Activity</code></a></dd>
+            <dt>Properties:</dt>
+            <dd><a rev="rdfs:domain" href="#function"><code>tfo:function</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+      </section>
+      <section id="sec-bundles">
+        <h3>Bundles</h3>
+        <p>The Transformation Functions Ontology includes a basic bundling class that affords the reuse of parameters, e.g. for configuration.</p>
+        <section id="Bundle" about="[tfo:Bundle]" typeof="owl:Class">
+          <h4 property="rdfs:label"><code>Bundle</code></h4>
+          <p property="rdfs:comment">This class provides a basic mechanism to yoke a set of transformation functions together.</p>
+          <dl>
+            <dt>Subclass of:</dt>
+            <dd><a rel="rdfs:subClassOf" resource="dcat:Catalog" href="https://www.w3.org/TR/vocab-dcat-2/#Class:Catalog"><code>dcat:Catalog</code></a></dd>
+            <dd><a rel="rdfs:subClassOf" resource="prov:SoftwareAgent" href="https://www.w3.org/TR/prov-o/#SoftwareAgent"><code>prov:SoftwareAgent</code></a></dd>
+            <dt>Properties:</dt>
+            <dd rev="rdfs:domain"><a href="#implementation"><code>tfo:implementation</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
       </section>
       <section id="sec-queues">
         <h3>Queues</h3>
@@ -310,38 +340,6 @@ ex:end a tfo:Parameter ;
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
       </section>
-      <section id="sec-invocation">
-        <h3>Function Invocation</h3>
-        <p>Recording partial and full function invocations is important for <em>memoizing</em> computations.</p>
-        <section id="Invocation" about="[tfo:Invocation]" typeof="owl:Class">
-          <h4 property="rdfs:label"><code>Invocation</code></h4>
-          <p property="rdfs:comment">This class represents an invocation of a transformation function, connecting a specific input and scalar parameters with its output.</p>
-          <aside role="note" property="skos:note">
-            <p>This class supersedes <code>tfo:Application</code>, which has been deprecated due to being too easily confused with a software application versus the application of a function.</p>
-          </aside>
-          <dl>
-            <dt>Subclass of:</dt>
-            <dd><a rel="rdfs:subClassOf" href="#Partial"><code>tfo:Partial</code></a></dd>
-            <dt>Equivalent to:</dt>
-            <dd><code rel="owl:equivalentClass" resource="#Application" typeof="owl:Class"><del property="owl:deprecated" datatype="xsd:boolean" content="true">tfo:Application</del></code></dd>
-            <dt>Properties:</dt>
-            <dd><a rev="rdfs:domain" href="#completes"><code>tfo:completes</code></a></dd>
-            <dd><a rev="rdfs:domain" href="#input"><code>tfo:input</code></a></dd>
-            <dd><a rev="rdfs:domain" href="#output"><code>tfo:output</code></a></dd>
-          </dl>
-        </section>
-        <section id="Partial" about="[tfo:Partial]" typeof="owl:Class">
-          <h4 property="rdfs:label"><code>Partial</code></h4>
-          <p property="rdfs:comment">This class represents a <em>partial</em> application of a transformation function, affording the encapsulation and re-use of existing parameters.</p>
-          <dl>
-            <dt>Subclass of:</dt>
-            <dd><a rel="rdfs:subClassOf" resource="prov:Activity" href="https://www.w3.org/TR/prov-o/#Activity"><code>prov:Activity</code></a></dd>
-            <dt>Properties:</dt>
-            <dd><a rev="rdfs:domain" href="#funtion"><code>tfo:function</code></a></dd>
-          </dl>
-          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
-        </section>
-      </section>
     </section>
     <section id="ch-properties">
       <h2>Properties</h2>
@@ -401,6 +399,22 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
+        <section id="range" about="[tfo:range]" typeof="owl:ObjectProperty">
+          <h4 property="rdfs:label"><code>range</code></h4>
+          <p property="rdfs:comment">Defines the <em>range</em> of a function as an <abbr>RDF</abbr> class.</p>
+          <aside role="note">
+            <p property="skos:usageNote">Thi is distinct from <code>tfo:returns</code>, which concerns the literal serialized bytes of the representation of the output of a transform.</p>
+          <aside role="note">
+            <p property="skos:usageNote">An <code>rdfs:Datatype</code> is a subclass of <code>rdfs:Class</code>, making it a perfectly acceptable range.</p>
+          </aside>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#Function"><code>tfo:Function</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" resource="rdfs:Class" href="https://www.w3.org/TR/rdf11-schema/#ch_class"><code>rdfs:Class</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
         <section id="implementation" about="[tfo:implementation]" typeof="owl:ObjectProperty owl:FunctionalProperty">
           <h4 property="rdfs:label"><code>implementation</code></h4>
           <p property="rdfs:comment">URI to the implementation of the function.</p>
@@ -409,7 +423,13 @@ ex:end a tfo:Parameter ;
           </aside>
           <dl>
             <dt>Domain:</dt>
-            <dd><a rel="rdfs:domain" href="#Bundle"><code>tfo:Bundle</code></a></dd>
+            <!--<dd><a rel="rdfs:domain" href="#Bundle"><code>tfo:Bundle</code></a></dd>-->
+            <dd rel="rdfs:domain">
+              <span about="_:uo51" rel="owl:unionOf" resource="_:q51">
+                <a about="_:q51" rel="rdf:first" href="#Function"><code>tfo:Function</code></a> <span about="_:q51" rel="rdf:rest" resource="_:q52">&#x222a;</span> <a about="_:q52" rel="rdf:first" href="#Bundle"><code>tfo:Bundle</code></a>
+                <span about="_:q52" rel="rdf:rest" resource="rdf:nil"></span>
+              </span>
+            </dd>
             <dt>Range:</dt>
             <dd><a rel="rdfs:range" href="https://www.w3.org/TR/rdf11-schema/#ch_resource" resource="rdfs:Resource"><code>rdfs:Resource</code></a></dd>
           </dl>
@@ -462,7 +482,7 @@ ex:end a tfo:Parameter ;
         </section>
         <section id="universe" about="[tfo:universe]" typeof="owl:ObjectProperty">
           <h4 property="rdfs:label"><code>universe</code></h4>
-          <p property="rdfs:comment">Specifies the container that contains the <q>universe</q> of values that a paramter can take.</p>
+          <p property="rdfs:comment">Specifies the container that contains the <q>universe</q> of values that a parameter can take.</p>
           <dl>
             <dt>Domain:</dt>
             <dd><a rel="rdfs:domain" href="#Parameter"><code>tfo:Parameter</code></a></dd>
@@ -539,7 +559,7 @@ ex:end a tfo:Parameter ;
         </section>
       </section>
       <section id="sec-specifying-queues">
-        <h3>Specifying Queues</h3>
+        <h3>Specifying Transform Queues</h3>
         <p>These properties all have to do with providing hints to topological sorts of transforms within queues, or otherwise explicit sequences.</p>
         <section id="member" about="[tfo:member]" typeof="owl:ObjectProperty">
           <h4 property="rdfs:label"><code>member</code></h4>
@@ -570,12 +590,12 @@ ex:end a tfo:Parameter ;
         </section>
         <section id="precedes" about="[tfo:precedes]" typeof="owl:ObjectProperty">
           <h4 property="rdfs:label"><code>precedes</code></h4>
-          <p property="rdfs:comment">Specifies one or more <code>tfo:Function</code> that the subject must <em>precede</em> in a queue.</p>
+          <p property="rdfs:comment">Specifies one or more <code>tfo:Transform</code> that the subject must <em>precede</em> in a queue.</p>
           <dl>
             <dt>Domain:</dt>
-            <dd><a rel="rdfs:domain" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:domain" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Range:</dt>
-            <dd><a rel="rdfs:range" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:range" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Inverse of:</dt>
             <dd><a rel="owl:inverseOf" href="#follows"><code>tfo:follows</code></a></dd>
           </dl>
@@ -583,12 +603,12 @@ ex:end a tfo:Parameter ;
         </section>
         <section id="follows" about="[tfo:follows]" typeof="owl:ObjectProperty">
           <h4 property="rdfs:label"><code>follows</code></h4>
-          <p property="rdfs:comment">Specifies one or more <code>tfo:Function</code> that the subject must <em>follow</em> in a queue.</p>
+          <p property="rdfs:comment">Specifies one or more <code>tfo:Transform</code> that the subject must <em>follow</em> in a queue.</p>
           <dl>
             <dt>Domain:</dt>
-            <dd><a rel="rdfs:domain" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:domain" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Range:</dt>
-            <dd><a rel="rdfs:range" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:range" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Inverse of:</dt>
             <dd><a rel="owl:inverseOf" href="#precedes"><code>tfo:precedes</code></a></dd>
           </dl>
@@ -616,7 +636,7 @@ ex:end a tfo:Parameter ;
             <dt>Range:</dt>
             <dd rel="rdfs:range">
               <span about="_:uo41" rel="owl:unionOf" resource="_:q42">
-                <a about="_:q42" rel="rdf:first" href="#Function"><code>tfo:Function</code></a>
+                <a about="_:q42" rel="rdf:first" href="#Transform"><code>tfo:Transform</code></a>
                 <span about="_:q42" rel="rdf:rest" resource="_:q43">&#x222a;</span> <a about="_:q43" rel="rdf:first" href="#Partial"><code>tfo:Partial</code></a>
                 <span about="_:q43" rel="rdf:rest" resource="rdf:nil"></span>
               </span>
@@ -635,7 +655,7 @@ ex:end a tfo:Parameter ;
             <dt>Range:</dt>
             <dd rel="rdfs:range">
               <span about="_:uo42" rel="owl:unionOf" resource="_:q44">
-                <a about="_:q44" rel="rdf:first" href="#Function"><code>tfo:Function</code></a>
+                <a about="_:q44" rel="rdf:first" href="#Transform"><code>tfo:Transform</code></a>
                 <span about="_:q44" rel="rdf:rest" resource="_:q45">&#x222a;</span> <a about="_:q45" rel="rdf:first" href="#Partial"><code>tfo:Partial</code></a>
                 <span about="_:q45" rel="rdf:rest" resource="rdf:nil"></span>
               </span>
@@ -649,10 +669,10 @@ ex:end a tfo:Parameter ;
         <p>These properties relate trnasforms to queue insertion events.</p>
         <section id="triggers" about="[tfo:triggers]" typeof="owl:ObjectProperty">
           <h4 property="rdfs:label"><code>triggers</code></h4>
-          <p property="rdfs:comment">A <code>tfo:Function</code> can trigger an <code>tfo:Insertion</code> event on a certain condition (e.g., successful completion).</p>
+          <p property="rdfs:comment">A <code>tfo:Transform</code> can trigger an <code>tfo:Insertion</code> event on a certain condition (e.g., successful completion).</p>
           <dl>
             <dt>Domain:</dt>
-            <dd><a rel="rdfs:domain" href="#Function"><code>tfo:Function</code></a></dd>
+            <dd><a rel="rdfs:domain" href="#Transform"><code>tfo:Transform</code></a></dd>
             <dt>Range:</dt>
             <dd><a rel="rdfs:range" href="#Insertion"><code>tfo:Insertion</code></a></dd>
           </dl>
@@ -681,8 +701,8 @@ ex:end a tfo:Parameter ;
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
       </section>
-      <section id="sec-applying-transformations">
-        <h3>Applying Transformations</h3>
+      <section id="sec-applying-functions">
+        <h3>Applying Functions</h3>
         <p>This group of properties is responsible for relating <code>tfo:Function</code> to the actual data objects they transform.</p>
         <section id="completes" about="[tfo:completes]" typeof="owl:ObjectProperty owl:FunctionalProperty">
           <h4 property="rdfs:label"><code>completes</code></h4>
@@ -742,7 +762,7 @@ ex:end a tfo:Parameter ;
       <section id="sec-constraints">
         <h3>Constraints</h3>
         <p>In certain contexts it is useful to pre-declare constraints on what constitutes valid input for a transform. We can do this either by URI or by XPath.</p>
-        <section id="by-uri" about="[tfo:by-uri]" typeof="owl:DatatypeProperty">
+        <section id="by-uri" about="[tfo:by-uri]" typeof="owl:DatatypeProperty owl:DeprecatedProperty">
           <h4 property="rdfs:label"><code>by-uri</code></h4>
           <p property="rdfs:comment">Specifies a regular expression for matching against URIs.</p>
           <dl>
@@ -753,7 +773,7 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="not-by-uri" about="[tfo:not-by-uri]" typeof="owl:DatatypeProperty">
+        <section id="not-by-uri" about="[tfo:not-by-uri]" typeof="owl:DatatypeProperty owl:DeprecatedProperty">
           <h4 property="rdfs:label"><code>not-by-uri</code></h4>
           <p property="rdfs:comment">Specifies a regular expression for <em>anti</em>-matching against URIs.</p>
           <dl>
@@ -764,7 +784,7 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="prefix" about="[tfo:prefix]" typeof="owl:ObjectProperty">
+        <section id="prefix" about="[tfo:prefix]" typeof="owl:ObjectProperty owl:DeprecatedProperty">
           <h4 property="rdfs:label"><code>prefix</code></h4>
           <p property="rdfs:comment">Specifies a SHACL prefix declaration for complementing any associated XPath expression.</p>
           <aside role="note" property="skos:note">
@@ -778,7 +798,7 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="by-xpath" about="[tfo:by-xpath]" typeof="owl:DatatypeProperty">
+        <section id="by-xpath" about="[tfo:by-xpath]" typeof="owl:DatatypeProperty owl:DeprecatedProperty">
           <h4><del property="owl:deprecated" datatype="xsd:boolean" content="true"><code property="rdfs:label">by-xpath</code></del></h4>
           <p property="rdfs:comment">Specifies an XPath expression for matching against markup (HTML/XML) content.</p>
           <dl>
@@ -789,7 +809,7 @@ ex:end a tfo:Parameter ;
           </dl>
           <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
         </section>
-        <section id="not-by-xpath" about="[tfo:not-by-xpath]" typeof="owl:DatatypeProperty">
+        <section id="not-by-xpath" about="[tfo:not-by-xpath]" typeof="owl:DatatypeProperty owl:DeprecatedProperty">
           <h4><del property="owl:deprecated" datatype="xsd:boolean" content="true"><code property="rdfs:label">not-by-xpath</code></del></h4>
           <p property="rdfs:comment">Specifies an XPath expression for <em>anti</em>-matching against markup (HTML/XML) content.</p>
           <dl>
@@ -810,7 +830,7 @@ ex:end a tfo:Parameter ;
         <p property="rdfs:comment">A literal that represents a content-type such as that which is found in the HTTP <code>Accept:</code> or <code>Content-Type:</code> header.</p>
         <dl>
           <dt>Restriction of:</dt>
-          <dd style="text-align: start"><a rel="owl:onDatatype" resource="xsd:token" href="https://www.w3.org/TR/xmlschema11-2/#token"><code>xsd:token</code></a> <span rel="owl:withRestrictions" resource="_:rl1">matching</span> <span about="_:rl1" rel="rdf:first"><code about="_:rp1" property="xsd:pattern" datatype="xsd:string">^([!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)(?:/[!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)?)$</code></span> <span about="_:rl1" rel="rdf:rest" resource="rdf:nil"></span></dd>
+          <dd rel="owl:equivalentClass" resource="_:EXRGNM70qdAfoYh6jRnmPL" style="text-align: start"><a rel="owl:onDatatype" resource="xsd:token" href="https://www.w3.org/TR/xmlschema11-2/#token"><code>xsd:token</code></a> <span rel="owl:withRestrictions" resource="_:rl1">matching</span> <span about="_:rl1" rel="rdf:first"><code about="_:rp1" property="xsd:pattern" datatype="xsd:string">^([!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)(?:/[!#$%&amp;'\*\+\-.^_`|~0-9-A-Za-z]+)?)$</code></span> <span about="_:rl1" rel="rdf:rest" resource="rdf:nil"></span></dd>
           <dt>See also:</dt>
           <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc9110#section-5.6.2">RFC 9110 &#x2014; HTTP Semantics &#xa7; 5.6.2: Tokens</a></dd>
           <dd><a rel="rdfs:seeAlso" href="https://datatracker.ietf.org/doc/html/rfc9110#field.accept">RFC 9110 &#x2014; HTTP Semantics &#xa7; 12.5.1: Accept</a></dd>
@@ -848,7 +868,7 @@ ex:end a tfo:Parameter ;
         <p property="rdfs:comment">An RDF term represented as either a CURIE (prefixed term) or IRI.</p>
         <dl>
 	  <dt>Union of:</dt>
-	  <dd rel="owl:unionOf" resource="_:EhqnOGqdpRyTaU1V4IOG9J">(<a rel="rdf:first" href="https://www.w3.org/TR/xmlschema11-2/#QName" resource="xsd:QName"><code>xsd:QName</code></a> <span rel="rdf:rest" resource="_:E0hqEbAJ28y0otPLbGJzOI">&#x222a; <a rel="rdf:first" resource="xsd:anyURI" href="https://www.w3.org/TR/xmlschema11-2/#anyURI"><code>xsd:anyURI</code></a><span rel="rdf:rest" resource="rdf:nil">)</span></span></dd>
+	  <dd rel="owl:equivalentClass" resource="_:EiNVc7OsNPUzq4GvSzd3ZK"><span rel="owl:unionOf" resource="_:EhqnOGqdpRyTaU1V4IOG9J">(<a rel="rdf:first" href="https://www.w3.org/TR/xmlschema11-2/#QName" resource="xsd:QName"><code>xsd:QName</code></a> <span rel="rdf:rest" resource="_:E0hqEbAJ28y0otPLbGJzOI">&#x222a; <a rel="rdf:first" resource="xsd:anyURI" href="https://www.w3.org/TR/xmlschema11-2/#anyURI"><code>xsd:anyURI</code></a><span rel="rdf:rest" resource="rdf:nil">)</span></span></span></dd>
         </dl>
         <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
       </section>
@@ -870,6 +890,25 @@ ex:end a tfo:Parameter ;
         <li><a rel="dct:references" href="https://www.w3.org/TR/xmlschema11-2/">W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</a></li>
         <li><a rel="dct:references" href="https://www.iana.org/assignments/media-types/media-types.xhtml">Media Types (<abbr>IANA</abbr>)</a></li>
       </ul>
-      </section>
-    </body>
-  </html>
+    </section>
+    <section id="ch-changges">
+      <h2>Changes</h2>
+      <ul about="#">
+        <li property="dct:created" datatype="xsd:dateTime" content="2014-06-05T03:06:58Z">June 4, 2014</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2020-01-20T06:05:13Z">January 20, 2020</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2020-04-11T02:51:52Z">April 10, 2020</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2020-06-10T18:27:35Z">June 10, 2020</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2020-07-03T04:49:40Z">July 2, 2020</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2023-08-27T00:30:09Z">August 27, 2023</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2023-09-06T20:54:02Z">September 6, 2023</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2023-10-09T19:04:07Z">October 9, 2023</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2024-01-31T03:26:41Z">January 30, 2024</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2024-10-16T02:03:59Z">October 16, 2024</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2024-11-26T04:18:22Z">November 25, 2024</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2024-12-04T00:09:05Z">December 3, 2024</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2025-10-07T12:32:17Z">October 7, 2025</li>
+        <li property="dct:modified" datatype="xsd:dateTime" content="2026-12-22T03:28:01Z">December 21, 2026</li>
+      </ul>
+    </section>
+  </body>
+</html>

@@ -9,7 +9,7 @@ digraph {
         rdfs_Resource [label="rdfs:Resource", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_resource"];
         rdfs_Literal [label="rdfs:Literal", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_literal"];
         rdfs_Container [label="rdfs:Container", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_container"];
-        // rdfs_Class [label="rdfs:Class", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_class"];
+        rdfs_Class [label="rdfs:Class", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_class"];
         rdfs_Datatype [label="rdfs:Datatype", target="_parent", href="https://www.w3.org/TR/rdf11-schema/#ch_datatype"];
         http_StatusCode [label="http:StatusCode", target="_parent", href="https://www.w3.org/TR/HTTP-in-RDF10/#StatusCodeClass"];
         dcat_Resource [label="dcat:Resource" target="_parent", href="https://www.w3.org/TR/vocab-dcat-2/#Class:Resource"];
@@ -22,6 +22,7 @@ digraph {
         node [shape=box, style=""];
         tfo_Bundle [label="tfo:Bundle", target="_parent", href="https://vocab.methodandstructure.com/transformation#Bundle"];
         tfo_Function [label="tfo:Function", target="_parent", href="https://vocab.methodandstructure.com/transformation#Function"];
+        tfo_Transform [label="tfo:Transform", target="_parent", href="https://vocab.methodandstructure.com/transformation#Transform"];
         tfo_Parameter [label="tfo:Parameter", target="_parent", href="https://vocab.methodandstructure.com/transformation#Parameter"];
         tfo_Composite [label="tfo:Composite", target="_parent", href="https://vocab.methodandstructure.com/transformation#Composite"];
         tfo_ParameterList [label="tfo:ParameterList", target="_parent", href="https://vocab.methodandstructure.com/transformation#ParameterList"];
@@ -78,7 +79,7 @@ digraph {
     tfo_parameter_list [label="tfo:parameter-list", target="_parent", href="https://vocab.methodandstructure.com/transformation#parameter-list"];
     tfo_default [label="tfo:default", target="_parent", href="https://vocab.methodandstructure.com/transformation#default"];
     tfo_triggers [label="tfo:triggers", target="_parent", href="https://vocab.methodandstructure.com/transformation#triggers"];
-
+    tfo_range [label="tfo:range", target="_parent", href="https://vocab.methodandstructure.com/transformation#range"];
 
     tfo_completes [label="tfo:completes", target="_parent", href="https://vocab.methodandstructure.com/transformation#completes"];
     tfo_input [label="tfo:input", target="_parent", href="https://vocab.methodandstructure.com/transformation#input"];
@@ -110,14 +111,16 @@ digraph {
 
     subgraph {
         edge [style=dashed, dir=back, label="rdfs:domain"];
-        tfo_Bundle -> tfo_implementation;
+        tfo_Bundle   -> tfo_implementation;
+        tfo_Function -> tfo_implementation;
+        tfo_Function -> tfo_range;
         dcat_DataService -> tfo_accepts;
         dcat_DataService -> tfo_returns;
         dcat_Resource -> tfo_parameter;
         dcat_Resource -> tfo_parameter_list;
-        tfo_Function  -> tfo_precedes;
-        tfo_Function  -> tfo_follows;
-        tfo_Function  -> tfo_triggers;
+        tfo_Transform  -> tfo_precedes;
+        tfo_Transform  -> tfo_follows;
+        tfo_Transform  -> tfo_triggers;
 
         tfo_Composite -> tfo_element;
         tfo_Parameter -> tfo_default;
@@ -163,18 +166,20 @@ digraph {
         tfo_parameter      -> tfo_Parameter;
         tfo_parameter_list -> tfo_ParameterList;
 
-        tfo_member      -> tfo_Function;
+        tfo_member      -> tfo_Transform;
         tfo_member      -> tfo_Partial;
         tfo_member_list -> tfo_FunctionList;
 
         tfo_next -> tfo_Queue;
 
+        tfo_range -> rdfs_Class;
+
         tfo_function  -> tfo_Function;
-        tfo_precedes  -> tfo_Function;
-        tfo_follows   -> tfo_Function;
+        tfo_precedes  -> tfo_Transform;
+        tfo_follows   -> tfo_Transform;
 
         tfo_triggers  -> tfo_Insertion;
-        tfo_target    -> tfo_Function;
+        tfo_target    -> tfo_Queue;
         tfo_condition -> http_StatusCode;
 
         tfo_completes -> tfo_Partial;
